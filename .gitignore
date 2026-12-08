@@ -39,3 +39,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# local overrides
+application-local.properties
+application-local.yml

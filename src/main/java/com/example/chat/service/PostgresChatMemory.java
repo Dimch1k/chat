@@ -10,7 +10,7 @@ import org.springframework.ai.chat.messages.Message;
 import java.util.List;
 
 @Builder
-public class PostgressChatMemory implements ChatMemory {
+public class PostgresChatMemory implements ChatMemory {
 
     private ChatRepository chatRepository;
     private int maxMessages;

@@ -3,7 +3,7 @@ package com.example.chat;
 import com.example.chat.advisor.expansion.ExpansionQueryAdvisor;
 import com.example.chat.advisor.rag.RagAdvisor;
 import com.example.chat.repository.ChatRepository;
-import com.example.chat.service.PostgressChatMemory;
+import com.example.chat.service.PostgresChatMemory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -22,7 +22,9 @@ public class ChatApplication {
 
     public static final PromptTemplate SYSTEM_PROMPT = PromptTemplate.builder()
             .template("""
-                    TODO_PROMPT
+                    You are a helpful assistant answering questions using the context retrieved from the knowledge base.
+                    Base your answer primarily on the provided context. If the context does not contain enough
+                    information to answer confidently, say so instead of guessing.
                     """)
             .build();
 
@@ -61,8 +63,8 @@ public class ChatApplication {
         return MessageChatMemoryAdvisor.builder(getChatMemory()).order(order).build();
     }
 
-    private PostgressChatMemory getChatMemory() {
-        return PostgressChatMemory.builder()
+    private PostgresChatMemory getChatMemory() {
+        return PostgresChatMemory.builder()
                 .maxMessages(6)
                 .chatRepository(chatRepository)
                 .build();

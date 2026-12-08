@@ -23,7 +23,9 @@ public class ExpansionQueryAdvisor implements BaseAdvisor {
 
     private static final PromptTemplate template = PromptTemplate.builder()
             .template("""
-                    TODO_PROMPT
+                    Rewrite the question below into a clearer, more specific search query that will improve
+                    retrieval from a document knowledge base. Keep the original meaning and language. Return
+                    only the reformulated question, with no explanation.
 
                     Question: {question}
                     Reformulated:

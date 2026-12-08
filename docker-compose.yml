@@ -3,10 +3,10 @@ services:
     image: ankane/pgvector:v0.5.0
     restart: always
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=chat
-      - PGPASSWORD=postgres
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-chat}
+      - PGPASSWORD=${POSTGRES_PASSWORD:-postgres}
     logging:
       options:
         max-size: 10m
@@ -17,7 +17,7 @@ services:
       - ./postgres/data:/var/lib/postgresql/data
       - ./postgres/scripts:/docker-entrypoint-initdb.d
     healthcheck:
-      test: "pg_isready -U postgres -d chat"
+      test: "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-chat}"
       interval: 2s
       timeout: 20s
       retries: 10
@@ -39,17 +39,6 @@ services:
       - "11431:11434"
     volumes:
       - ./ollama:/root/.ollama
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [ gpu ]
-
-    environment:
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
     entrypoint: >
       /bin/sh -c "
         ollama serve &
